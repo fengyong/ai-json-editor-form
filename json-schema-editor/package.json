@@ -1,0 +1,241 @@
+{
+  "name": "json-schema-editor",
+  "displayName": "JSON Schema Editor",
+  "description": "Auto-generate JSON Schema and edit JSON with visual form",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.110.0"
+  },
+  "categories": [
+    "Visualization",
+    "Formatters",
+    "Other"
+  ],
+  "keywords": [
+    "json",
+    "schema",
+    "editor",
+    "visual",
+    "form",
+    "generator",
+    "clipboard"
+  ],
+  "activationEvents": [
+    "onLanguage:json",
+    "onCommand:jsonSchemaEditor.quickEdit"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "jsonSchemaEditor.generateSchema",
+        "title": "Generate JSON Schema",
+        "category": "JSON Editor",
+        "icon": "$(json)"
+      },
+      {
+        "command": "jsonSchemaEditor.openVisualEditor",
+        "title": "Open Visual Editor",
+        "category": "JSON Editor",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "jsonSchemaEditor.quickEdit",
+        "title": "Quick Edit JSON from Clipboard",
+        "category": "JSON Editor",
+        "icon": "$(clippy)"
+      },
+      {
+        "command": "jsonSchemaEditor.editSelection",
+        "title": "Edit Selected JSON",
+        "category": "JSON Editor",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "jsonSchemaEditor.newJsonEditor",
+        "title": "New JSON Editor",
+        "category": "JSON Editor",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "jsonSchemaEditor.pasteAndEdit",
+        "title": "Paste JSON and Edit",
+        "category": "JSON Editor",
+        "icon": "$(clippy)"
+      },
+      {
+        "command": "jsonSchemaEditor.editWithSchema",
+        "title": "Edit with Schema (Use Schema File)",
+        "category": "JSON Editor",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "jsonSchemaEditor.undo",
+        "title": "Undo",
+        "category": "JSON Editor",
+        "icon": "$(arrow-left)"
+      },
+      {
+        "command": "jsonSchemaEditor.redo",
+        "title": "Redo",
+        "category": "JSON Editor",
+        "icon": "$(arrow-right)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "jsonSchemaEditor.generateSchema",
+          "when": "resourceExtname == .json",
+          "group": "2_workspace@1"
+        },
+        {
+          "command": "jsonSchemaEditor.openVisualEditor",
+          "when": "resourceExtname == .json",
+          "group": "2_workspace@2"
+        },
+        {
+          "command": "jsonSchemaEditor.editWithSchema",
+          "when": "resourceExtname == .json",
+          "group": "2_workspace@3"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "jsonSchemaEditor.editSelection",
+          "when": "editorHasSelection && editorLangId == json",
+          "group": "9_cutcopypaste@5"
+        },
+        {
+          "command": "jsonSchemaEditor.generateSchema",
+          "when": "resourceExtname == .json",
+          "group": "9_cutcopypaste@6"
+        },
+        {
+          "command": "jsonSchemaEditor.openVisualEditor",
+          "when": "resourceExtname == .json",
+          "group": "9_cutcopypaste@7"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "jsonSchemaEditor.quickEdit",
+          "title": "JSON Editor: Quick Edit from Clipboard"
+        },
+        {
+          "command": "jsonSchemaEditor.newJsonEditor",
+          "title": "JSON Editor: New JSON Editor"
+        },
+        {
+          "command": "jsonSchemaEditor.pasteAndEdit",
+          "title": "JSON Editor: Paste JSON and Edit"
+        },
+        {
+          "command": "jsonSchemaEditor.editWithSchema",
+          "title": "JSON Editor: Edit with Schema (Use Schema File)"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "jsonSchemaEditor.quickEdit",
+        "key": "ctrl+shift+j",
+        "mac": "cmd+shift+j",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "jsonSchemaEditor.editSelection",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e",
+        "when": "editorHasSelection && editorLangId == json"
+      },
+      {
+        "command": "jsonSchemaEditor.newJsonEditor",
+        "key": "ctrl+shift+n",
+        "mac": "cmd+shift+n"
+      },
+      {
+        "command": "jsonSchemaEditor.undo",
+        "key": "ctrl+z",
+        "mac": "cmd+z",
+        "when": "jsonSchemaEditorFocus"
+      },
+      {
+        "command": "jsonSchemaEditor.redo",
+        "key": "ctrl+shift+z",
+        "mac": "cmd+shift+z",
+        "when": "jsonSchemaEditorFocus"
+      }
+    ],
+    "configuration": {
+      "title": "JSON Schema Editor",
+      "properties": {
+        "jsonSchemaEditor.autoSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically save changes to JSON file"
+        },
+        "jsonSchemaEditor.debounceDelay": {
+          "type": "number",
+          "default": 500,
+          "minimum": 100,
+          "maximum": 5000,
+          "description": "Debounce delay for auto-save (ms)"
+        },
+        "jsonSchemaEditor.theme": {
+          "type": "string",
+          "default": "bootstrap4",
+          "enum": [
+            "bootstrap4",
+            "bootstrap5",
+            "spectre",
+            "tailwind"
+          ],
+          "description": "Theme for the visual editor"
+        },
+        "jsonSchemaEditor.requiredByDefault": {
+          "type": "boolean",
+          "default": true,
+          "description": "Make all fields required by default in generated schema"
+        },
+        "jsonSchemaEditor.validateOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Validate JSON against schema when saving"
+        },
+        "jsonSchemaEditor.maxHistorySize": {
+          "type": "number",
+          "default": 50,
+          "minimum": 10,
+          "maximum": 200,
+          "description": "Maximum number of undo/redo history entries"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.110.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.3",
+    "jest": "^30.3.0",
+    "ts-jest": "^29.4.6",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1"
+  },
+  "dependencies": {
+    "ajv": "^8.18.0",
+    "to-json-schema": "^0.2.5"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "班级信息",
+  "type": "object",
+  "format": "grid",
+  "properties": {
+    "className": {
+      "title": "班级名称",
+      "type": "string",
+      "options": { "grid_columns": 6 }
+    },
+    "teacher": {
+      "title": "班主任信息",
+      "type": "object",
+      "format": "grid",
+      "properties": {
+        "name": { "title": "姓名", "type": "string", "options": { "grid_columns": 6 } },
+        "subject": { "title": "科目", "type": "string", "options": { "grid_columns": 6 } },
+        "email": { "title": "邮箱", "type": "string", "format": "email", "options": { "grid_columns": 6 } },
+        "phone": { "title": "电话", "type": "string", "options": { "grid_columns": 6 } }
+      }
+    },
+    "students": {
+      "title": "学生列表",
+      "type": "array",
+      "format": "table",
+      "items": {
+        "title": "学生",
+        "type": "object",
+        "properties": {
+          "id": { "title": "学号", "type": "string", "options": { "grid_columns": 2 } },
+          "name": { "title": "姓名", "type": "string", "options": { "grid_columns": 2 } },
+          "gender": { "title": "性别", "type": "string", "enum": ["男", "女"], "options": { "grid_columns": 2 } },
+          "age": { "title": "年龄", "type": "integer", "options": { "grid_columns": 2 } },
+          "scores": {
+            "title": "成绩",
+            "type": "object",
+            "format": "grid",
+            "properties": {
+              "math": { "title": "数学", "type": "integer", "options": { "grid_columns": 4 } },
+              "chinese": { "title": "语文", "type": "integer", "options": { "grid_columns": 4 } },
+              "english": { "title": "英语", "type": "integer", "options": { "grid_columns": 4 } }
+            }
+          },
+          "hobbies": { "title": "爱好", "type": "array", "items": { "type": "string" }, "options": { "grid_columns": 6 } },
+          "address": { "title": "住址", "type": "string", "options": { "grid_columns": 6 } }
+        }
+      }
+    },
+    "classInfo": {
+      "title": "班级信息",
+      "type": "object",
+      "format": "grid",
+      "properties": {
+        "roomNumber": { "title": "教室", "type": "string", "options": { "grid_columns": 3 } },
+        "floor": { "title": "楼层", "type": "integer", "options": { "grid_columns": 3 } },
+        "studentCount": { "title": "人数", "type": "integer", "options": { "grid_columns": 3 } },
+        "averageScore": { "title": "平均分", "type": "number", "options": { "grid_columns": 3 } },
+        "createdAt": { "title": "创建日期", "type": "string", "format": "date", "options": { "grid_columns": 6 } },
+        "isActive": { "title": "是否活跃", "type": "boolean", "options": { "grid_columns": 6 } }
+      }
+    }
+  }
+}

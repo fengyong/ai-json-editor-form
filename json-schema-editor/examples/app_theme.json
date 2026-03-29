@@ -1,0 +1,164 @@
+{
+  "title": "theme  Management",
+  "type": "object",
+  "format": "grid",
+  "options": {
+    "disable_edit_json": false,
+    "disable_properties": false,
+    "disable_collapse": false
+  },
+  "properties": {
+    "app_theme": {
+      "type": "array",
+      "format": "table",
+      "options": {
+        "disable_edit_json": true,
+        "disable_properties": true,
+        "disable_collapse": false
+      },
+      "items": {
+        "title": "themes",
+        "type": "object",
+        "format": "tabs-top",
+        "properties": {
+          "_id": {
+            "default": "300",
+            "options": {
+              "grid_columns": 3
+            },
+            "minimum": 0,
+            "maximum": 2100000000,
+            "type": "integer"
+          },
+          "region": {
+            "title": "region",
+            "type": "string",
+            "options": {
+              "grid_columns": 6
+            }
+          },
+          "name": {
+            "title": "name",
+            "type": "string",
+            "options": {
+              "grid_columns": 6
+            }
+          },
+          "fid": {
+            "title": "theme fid",
+            "type": "string",
+            "format": "url",
+            "options": {
+              "upload": true,
+              "file_type": "theme zip",
+              "grid_columns": 6
+            },
+            "links": [
+              {
+                "href": "{{self}}"
+              }
+            ]
+          },
+          "start_time": {
+            "default": 0,
+            "format": "datetime-local",
+            "minimum": 0,
+            "options": {
+              "flatpickr": {
+                "allowInput": true,
+                "time_24hr": true,
+                "wrap": true
+              },
+              "grid_columns": 6
+            },
+            "type": "integer"
+          },
+          "end_time": {
+            "default": 0,
+            "format": "datetime-local",
+            "minimum": 0,
+            "options": {
+              "flatpickr": {
+                "allowInput": true,
+                "time_24hr": true,
+                "wrap": true
+              },
+              "grid_columns": 6
+            },
+            "type": "integer"
+          },
+          "status": {
+            "default": true,
+            "options": {
+              "grid_columns": 2
+            },
+            "type": "boolean"
+          },
+          "system_type": {
+            "default": 0,
+            "enum": [
+              0,
+              1,
+              2
+            ],
+            "options": {
+              "enum_titles": [
+                "all",
+                "ios",
+                "android"
+              ],
+              "grid_columns": 6
+            },
+            "title": "system_type",
+            "type": "number"
+          },
+          "creator": {
+            "title": "creator",
+            "type": "string",
+            "options": {
+              "grid_columns": 6
+            }
+          },
+          "latest_editor": {
+            "title": "latest editor",
+            "type": "string",
+            "options": {
+              "grid_columns": 6
+            }
+          },
+          "latest_edit_time": {
+            "title": "latest edit time",
+            "type": "string",
+            "options": {
+              "grid_columns": 6
+            }
+          }
+        }
+      }
+    },
+    "selected_theme": {
+      "default": "1",
+      "options": {
+        "grid_columns": 3
+      },
+      "minimum": 0,
+      "maximum": 2100000000,
+      "type": "integer"
+    },
+    "selected_theme_ios": {
+      "default": "1",
+      "options": {
+        "grid_columns": 3
+      },
+      "minimum": 0,
+      "maximum": 2100000000,
+      "type": "integer"
+    },
+    "json_schema": {
+      "options": {
+        "hidden": true
+      },
+      "type": "string"
+    }
+  }
+}

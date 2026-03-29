@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Schema Editor - 离线版</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/4.6.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- JSON Editor CSS - 使用多个备用源 -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/json-editor/2.15.1/jsoneditor.min.css" rel="stylesheet" onerror="this.href='https://unpkg.com/@json-editor/json-editor@2.15.2/dist/css/jsoneditor.min.css'">
+    <style>
+        body { background: #f5f5f5; padding: 20px; }
+        .panel { background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; padding: 20px; }
+        .panel-title { font-size: 18px; font-weight: bold; margin-bottom: 15px; color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px; }
+        #json-input { font-family: monospace; min-height: 200px; }
+        .status-bar { background: #e9ecef; padding: 10px; border-radius: 4px; margin-top: 10px; }
+        .status-success { color: #28a745; }
+        .status-error { color: #dc3545; }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <h1 class="mb-4">🛠️ JSON Schema Editor - 离线版</h1>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="panel">
+                    <div class="panel-title">📥 输入 JSON</div>
+                    <div class="btn-group mb-3">
+                        <button class="btn btn-primary" onclick="generate()">生成表单</button>
+                        <button class="btn btn-secondary" onclick="loadExample()">示例</button>
+                        <button class="btn btn-outline-secondary" onclick="clearAll()">清空</button>
+                    </div>
+                    <textarea id="json-input" class="form-control" placeholder="粘贴 JSON..."></textarea>
+                    <div id="status" class="status-bar"></div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="panel">
+                    <div class="panel-title">✏️ 表单编辑器</div>
+                    <div class="btn-group mb-3">
+                        <button class="btn btn-success" onclick="copyResult()">复制结果</button>
+                        <button class="btn btn-outline-primary" onclick="downloadResult()">下载</button>
+                    </div>
+                    <div id="editor-container"></div>
+                    <div id="output" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts - 使用国内 CDN -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/json-editor/2.15.1/jsoneditor.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
+    <script src="web-test/to-json-schema-browser.js"></script>
+    <script>
+        let editor = null;
+        
+        // 检查 JSONEditor 加载
+        if (typeof JSONEditor === 'undefined') {
+            document.getElementById('editor-container').innerHTML = 
+                '<div class="alert alert-danger">JSON Editor 加载失败，请检查网络连接</div>';
+        }
+
+        const DEFAULT_EXAMPLE = {
+            "name": "测试用户",
+            "age": 25,
+            "email": "test@example.com",
+            "favorite_color": "#ff6b6b",
+            "is_active": true,
+            "settings": { "theme": "dark", "notifications": true }
+        };
+
+        function loadExample() {
+            document.getElementById('json-input').value = JSON.stringify(DEFAULT_EXAMPLE, null, 2);
+            updateStatus('已加载示例', 'info');
+        }
+
+        function clearAll() {
+            document.getElementById('json-input').value = '';
+            document.getElementById('editor-container').innerHTML = '';
+            document.getElementById('output').innerHTML = '';
+            editor = null;
+            updateStatus('已清空', 'info');
+        }
+
+        function generate() {
+            const input = document.getElementById('json-input').value.trim();
+            if (!input) { updateStatus('请输入 JSON', 'error'); return; }
+
+            try {
+                const jsonData = JSON.parse(input);
+                const schema = window.toJsonSchema(jsonData, { requiredByDefault: true, addTitles: true });
+                
+                if (editor) editor.destroy();
+                
+                editor = new JSONEditor(document.getElementById('editor-container'), {
+                    schema: { $schema: 'http://json-schema.org/draft-07/schema#', ...schema },
+                    startval: jsonData,
+                    theme: 'bootstrap4',
+                    show_errors: 'interaction'
+                });
+
+                editor.on('change', () => {
+                    const value = editor.getValue();
+                    document.getElementById('output').innerHTML = '<pre>' + JSON.stringify(value, null, 2) + '</pre>';
+                });
+
+                updateStatus('✓ 表单生成成功', 'success');
+            } catch (e) {
+                updateStatus('错误: ' + e.message, 'error');
+            }
+        }
+
+        function copyResult() {
+            if (!editor) return;
+            const value = editor.getValue();
+            navigator.clipboard.writeText(JSON.stringify(value, null, 2));
+            updateStatus('已复制到剪贴板', 'success');
+        }
+
+        function downloadResult() {
+            if (!editor) return;
+            const value = editor.getValue();
+            const blob = new Blob([JSON.stringify(value, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'data.json'; a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function updateStatus(msg, type) {
+            const el = document.getElementById('status');
+            el.textContent = msg;
+            el.className = 'status-bar status-' + type;
+        }
+
+        loadExample();
+    </script>
+</body>
+</html>
